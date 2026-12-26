@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miga & Sierra | Panadería Artesanal en Villa Carlos Paz</title>
+    
+    <!-- Tailwind CSS para diseño moderno y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (elegancia) + Inter (legibilidad) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <!-- Iconos de Lucide / FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        bakery: {
+                            cream: '#FDF8F2',
+                            wheat: '#E6D5B8',
+                            gold: '#C89246',
+                            crust: '#8B5A2B',
+                            dark: '#2C221E',
+                            charcoal: '#1A1412'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados complementarios */
+        body {
+            background-color: #FDF8F2;
+            color: #2C221E;
+        }
+        
+        /* Efecto sutil de hover en tarjetas de productos */
+        .product-card:hover .product-img {
+            transform: scale(1.06);
+        }
+
+        /* Animación de pulso para el botón flotante de WhatsApp */
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); box-shadow: 0 10px 25px -5px rgba(37, 211, 102, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 15px 30px -5px rgba(37, 211, 102, 0.6); }
+        }
+        .whatsapp-float {
+            animation: pulse-soft 2.5s infinite;
+        }
+
+        /* Animación de entrada suave al hacer scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animación sutil para tarjetas al filtrar catálogo */
+        @keyframes cardFadeIn {
+            from { opacity: 0; transform: translateY(12px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .card-animate {
+            animation: cardFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Ocultar scrollbar en filtros móviles manteniendo el deslizamiento */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-bakery-gold selection:text-white">
+
+    <!-- Navegación Fija -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-bakery-cream/90 backdrop-blur-md border-b border-bakery-wheat/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#inicio" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-full bg-bakery-dark flex items-center justify-center text-bakery-wheat group-hover:bg-bakery-gold transition-colors">
+                        <i class="fa-solid fa-wheat-awn text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl font-bold tracking-tight text-bakery-dark block leading-none">Miga & Sierra</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-bakery-crust font-medium">Villa Carlos Paz</span>
+                    </div>
+                </a>
+
+                <!-- Menú Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#nosotros" class="text-sm font-medium text-bakery-dark hover:text-bakery-gold transition-colors">Nosotros</a>
+                    <a href="#catalogo" class="text-sm font-medium text-bakery-dark hover:text-bakery-gold transition-colors">Catálogo</a>
+                    <a href="#promociones" class="text-sm font-medium text-bakery-dark hover:text-bakery-gold transition-colors">Promociones</a>
+                    <a href="#ubicacion" class="text-sm font-medium text-bakery-dark hover:text-bakery-gold transition-colors">Ubicación y Horarios</a>
+                    <a href="https://wa.me/5493541555019?text=Hola%20Miga%20%26%20Sierra!%20Quisiera%20hacer%20un%20pedido." target="_blank" class="inline-flex items-center gap-2 bg-bakery-dark text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-bakery-gold transition-colors shadow-sm">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Hacer Pedido</span>
+                    </a>
+                </nav>
+
+                <!-- Botón Menú Mobile -->
+                <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 rounded-lg text-bakery-dark hover:bg-bakery-wheat/40 transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-bakery-cream border-t border-bakery-wheat/50 px-4 pt-2 pb-6 space-y-3 shadow-lg">
+            <a href="#nosotros" class="block py-2 text-base font-medium text-bakery-dark hover:text-bakery-gold mobile-link">Nosotros</a>
+            <a href="#catalogo" class="block py-2 text-base font-medium text-bakery-dark hover:text-bakery-gold mobile-link">Catálogo</a>
+            <a href="#promociones" class="block py-2 text-base font-medium text-bakery-dark hover:text-bakery-gold mobile-link">Promociones</a>
+            <a href="#ubicacion" class="block py-2 text-base font-medium text-bakery-dark hover:text-bakery-gold mobile-link">Ubicación y Horarios</a>
+            <a href="https://wa.me/5493541555019?text=Hola%20Miga%20%26%20Sierra!%20Quisiera%20hacer%20un%20pedido." target="_blank" class="flex items-center justify-center gap-2 w-full bg-[#25D366] text-white px-5 py-3 rounded-xl font-medium mt-4">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Pedir por WhatsApp</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Portada / Hero Section -->
+    <section id="inicio" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <!-- Imagen de fondo con overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=2072&auto=format&fit=crop" 
+                 alt="Panificados artesanales recién horneados" 
+                 class="w-full h-full object-cover object-center"
+                 onerror="this.src='https://placehold.co/1920x1080/2C221E/E6D5B8?text=Miga+%26+Sierra+Panaderia+Artesanal'">
+            <div class="absolute inset-0 bg-gradient-to-r from-bakery-charcoal/90 via-bakery-charcoal/70 to-bakery-charcoal/40"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="max-w-2xl">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-bakery-gold/20 border border-bakery-gold/40 text-bakery-wheat text-xs font-medium tracking-widest uppercase mb-6 backdrop-blur-sm">
+                    <i class="fa-solid fa-fire-burner"></i> Horneado todas las mañanas en Córdoba
+                </span>
+                <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.1] mb-6">
+                    Masa madre, tradición y sabor de <span class="text-bakery-gold italic">las sierras</span>.
+                </h1>
+                <p class="text-lg sm:text-xl text-bakery-wheat/90 font-light leading-relaxed mb-10">
+                    Elaboramos panes de fermentación lenta, facturas con manteca de verdad y pastelería artesanal en el corazón de Villa Carlos Paz.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#catalogo" class="inline-flex items-center justify-center gap-2 bg-bakery-gold text-white px-8 py-4 rounded-full font-medium text-base hover:bg-bakery-crust transition-all shadow-lg hover:shadow-xl">
+                        <span>Ver Catálogo</span>
+                        <i class="fa-solid fa-arrow-down text-sm"></i>
+                    </a>
+                    <a href="https://wa.me/5493541555019?text=Hola%20Miga%20%26%20Sierra!%20Quisiera%20consultar%20disponibilidad." target="_blank" class="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-md border border-white/30 text-white px-8 py-4 rounded-full font-medium text-base hover:bg-white/20 transition-all">
+                        <i class="fa-brands fa-whatsapp text-xl text-[#25D366]"></i>
+                        <span>Encargar por WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Presentación / Nosotros -->
+    <section id="nosotros" class="py-20 lg:py-28 bg-bakery-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center reveal">
+                <!-- Imagen con detalle -->
+                <div class="relative">
+                    <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?q=80&w=1980&auto=format&fit=crop" 
+                             alt="Panadero trabajando masa artesanal" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://placehold.co/800x1000/8B5A2B/FFFFFF?text=Fermentacion+Natural'">
+                    </div>
+                    <!-- Insignia flotante -->
+                    <div class="absolute -bottom-6 -right-4 sm:right-6 bg-bakery-dark text-white p-6 rounded-2xl shadow-xl max-w-[220px]">
+                        <p class="font-serif text-3xl font-bold text-bakery-gold mb-1">24 hs</p>
+                        <p class="text-xs text-bakery-wheat/90 leading-relaxed">De fermentación en frío para lograr una corteza crocante y miga liviana.</p>
+                    </div>
+                </div>
+
+                <!-- Texto de presentación -->
+                <div class="lg:pl-6 mt-8 lg:mt-0">
+                    <span class="text-bakery-gold font-semibold text-sm uppercase tracking-widest block mb-3">Nuestra Historia</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-bakery-dark mb-6 leading-tight">
+                        El aroma del pan recién hecho, como antes.
+                    </h2>
+                    <p class="text-bakery-dark/80 text-base sm:text-lg leading-relaxed mb-6">
+                        En <strong>Miga & Sierra</strong> creemos que el buen pan no admite apuros. Desde nuestro obrador en Villa Carlos Paz, trabajamos exclusivamente con harinas seleccionadas de molinos cordobeses, agua pura y masa madre activa.
+                    </p>
+                    <p class="text-bakery-dark/80 text-base sm:text-lg leading-relaxed mb-8">
+                        Cada mañana, antes de que el sol ilumine el lago San Roque, encendemos nuestros hornos para ofrecerte piezas frescas, criollitos hojaldrados y especialidades dulces pensadas para compartir en familia.
+                    </p>
+
+                    <!-- Valores destacados -->
+                    <div class="grid sm:grid-cols-3 gap-6 pt-6 border-t border-bakery-wheat">
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-bakery-wheat/50 flex items-center justify-center text-bakery-crust mb-3">
+                                <i class="fa-solid fa-seedling"></i>
+                            </div>
+                            <h3 class="font-semibold text-bakery-dark mb-1">100% Natural</h3>
+                            <p class="text-xs text-bakery-dark/70">Sin conservantes ni aditivos artificiales.</p>
+                        </div>
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-bakery-wheat/50 flex items-center justify-center text-bakery-crust mb-3">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <h3 class="font-semibold text-bakery-dark mb-1">Tiempo Real</h3>
+                            <p class="text-xs text-bakery-dark/70">Fermentación lenta que mejora el sabor.</p>
+                        </div>
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-bakery-wheat/50 flex items-center justify-center text-bakery-crust mb-3">
+                                <i class="fa-solid fa-heart"></i>
+                            </div>
+                            <h3 class="font-semibold text-bakery-dark mb-1">Hecho a Mano</h3>
+                            <p class="text-xs text-bakery-dark/70">Cada pieza es formada artesanalmente.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo con Filtros y Precios -->
+    <section id="catalogo" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+                <span class="text-bakery-gold font-semibold text-sm uppercase tracking-widest block mb-2">Nuestros Productos</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-bakery-dark mb-4">Catálogo Artesanal</h2>
+                <p class="text-bakery-dark/70">Precios de referencia en pesos argentinos (ARS). Podés encargar directamente por WhatsApp.</p>
+            </div>
+
+            <!-- Botones de Categoría (Deslizable horizontalmente en mobile) -->
+            <div class="flex sm:flex-wrap sm:justify-center gap-3 mb-12 overflow-x-auto no-scrollbar pb-2 -mx-4 px-4 sm:mx-0 sm:px-0" id="category-filters">
+                <button data-category="todos" class="filter-btn active whitespace-nowrap shrink-0 px-6 py-2.5 rounded-full text-sm font-medium bg-bakery-dark text-white transition-all shadow-sm">Todos</button>
+                <button data-category="panes" class="filter-btn whitespace-nowrap shrink-0 px-6 py-2.5 rounded-full text-sm font-medium bg-bakery-cream text-bakery-dark hover:bg-bakery-wheat/60 transition-all">Panes de Masa Madre</button>
+                <button data-category="facturas" class="filter-btn whitespace-nowrap shrink-0 px-6 py-2.5 rounded-full text-sm font-medium bg-bakery-cream text-bakery-dark hover:bg-bakery-wheat/60 transition-all">Facturas & Criollos</button>
+                <button data-category="pasteleria" class="filter-btn whitespace-nowrap shrink-0 px-6 py-2.5 rounded-full text-sm font-medium bg-bakery-cream text-bakery-dark hover:bg-bakery-wheat/60 transition-all">Pastelería</button>
+            </div>
+
+            <!-- Grilla de Productos (Renderizada dinámicamente por JS) -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Se completa vía JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Promociones Destacadas -->
+    <section id="promociones" class="py-20 bg-bakery-dark text-white relative overflow-hidden">
+        <!-- Detalle decorativo -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-bakery-gold/10 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-bakery-crust/20 blur-3xl"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-bakery-gold font-semibold text-sm uppercase tracking-widest block mb-2">Combos para compartir</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">Promociones de la Semana</h2>
+                <p class="text-bakery-wheat/80">Aprovechá nuestros combos recién horneados pensados para tus mañanas y meriendas.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8 reveal">
+                <!-- Promo 1 -->
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8 flex flex-col justify-between hover:border-bakery-gold/50 hover:-translate-y-1 transition-all duration-300">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="inline-block px-3 py-1 rounded-full bg-bakery-gold/20 text-bakery-gold text-xs font-semibold uppercase">Ideal para el mate</span>
+                            <span class="text-xs font-bold text-emerald-400 bg-emerald-400/10 px-2.5 py-1 rounded-full">-17% OFF</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold mb-3">Combo Mateada Cordobesa</h3>
+                        <p class="text-bakery-wheat/80 text-sm leading-relaxed mb-6">
+                            1/2 kg de criollitos de grasa hojaldrados + 6 medialunas de manteca recién salidas del horno.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline gap-2 mb-5">
+                            <span class="text-3xl font-bold text-bakery-gold">$6.800</span>
+                            <span class="text-sm text-bakery-wheat/50 line-through">$8.200</span>
+                        </div>
+                        <a href="https://wa.me/5493541555019?text=Hola!%20Quiero%20encargar%20el%20Combo%20Mateada%20Cordobesa%20($6.800)." target="_blank" class="w-full inline-flex items-center justify-center gap-2 bg-bakery-gold hover:bg-bakery-crust text-white py-3 rounded-xl font-medium transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i> Pedir Combo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Promo 2 (Destacada) -->
+                <div class="bg-bakery-gold text-bakery-charcoal rounded-3xl p-8 flex flex-col justify-between shadow-2xl transform md:-translate-y-4 hover:shadow-bakery-gold/20 transition-all duration-300">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="inline-block px-3 py-1 rounded-full bg-bakery-charcoal/15 text-bakery-charcoal text-xs font-bold uppercase">Más vendido</span>
+                            <span class="text-xs font-bold text-white bg-bakery-charcoal px-2.5 py-1 rounded-full">-16% OFF</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold mb-3">Desayuno Serrano para 2</h3>
+                        <p class="text-bakery-charcoal/80 text-sm leading-relaxed mb-6">
+                            4 medialunas de manteca + 2 tostadas de pan de campo + 2 alfajores de maicena + 1 mermelada artesanal.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline gap-2 mb-5">
+                            <span class="text-3xl font-bold text-bakery-charcoal">$9.500</span>
+                            <span class="text-sm text-bakery-charcoal/60 line-through">$11.400</span>
+                        </div>
+                        <a href="https://wa.me/5493541555019?text=Hola!%20Quiero%20encargar%20el%20Desayuno%20Serrano%20para%202%20($9.500)." target="_blank" class="w-full inline-flex items-center justify-center gap-2 bg-bakery-charcoal hover:bg-black text-white py-3 rounded-xl font-medium transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i> Pedir Combo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Promo 3 -->
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8 flex flex-col justify-between hover:border-bakery-gold/50 hover:-translate-y-1 transition-all duration-300">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="inline-block px-3 py-1 rounded-full bg-bakery-gold/20 text-bakery-gold text-xs font-semibold uppercase">Domingo en familia</span>
+                            <span class="text-xs font-bold text-emerald-400 bg-emerald-400/10 px-2.5 py-1 rounded-full">-15% OFF</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold mb-3">Pack Pan de Campo</h3>
+                        <p class="text-bakery-wheat/80 text-sm leading-relaxed mb-6">
+                            1 Hogaza de Masa Madre clásica (750g) + 1 Baguette francesa + 1 Pan de semillas y nuez.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline gap-2 mb-5">
+                            <span class="text-3xl font-bold text-bakery-gold">$10.200</span>
+                            <span class="text-sm text-bakery-wheat/50 line-through">$12.000</span>
+                        </div>
+                        <a href="https://wa.me/5493541555019?text=Hola!%20Quiero%20encargar%20el%20Pack%20Pan%20de%20Campo%20($10.200)." target="_blank" class="w-full inline-flex items-center justify-center gap-2 bg-bakery-gold hover:bg-bakery-crust text-white py-3 rounded-xl font-medium transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i> Pedir Combo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ubicación y Horarios -->
+    <section id="ubicacion" class="py-20 bg-bakery-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Información de Contacto y Horarios -->
+                <div>
+                    <span class="text-bakery-gold font-semibold text-sm uppercase tracking-widest block mb-2">Visitanos</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-bakery-dark mb-6">Ubicación y Horarios</h2>
+                    <p class="text-bakery-dark/75 mb-8 leading-relaxed">
+                        Te esperamos en nuestro local a pocas cuadras del centro y la costanera. ¡Venite a buscar tu pan calentito!
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-bakery-gold shrink-0">
+                                <i class="fa-solid fa-location-dot text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-bakery-dark text-lg">Dirección</h3>
+                                <p class="text-bakery-dark/75">Av. San Martín 1245 (esq. Los Sauces)</p>
+                                <p class="text-sm text-bakery-crust">Villa Carlos Paz, Córdoba, Argentina</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-bakery-gold shrink-0">
+                                <i class="fa-solid fa-clock text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-bakery-dark text-lg">Horarios de Atención</h3>
+                                <ul class="text-bakery-dark/75 space-y-1 text-sm mt-1">
+                                    <li><span class="font-medium text-bakery-dark">Lunes a Sábados:</span> 07:30 a 13:30 hs / 16:30 a 20:30 hs</li>
+                                    <li><span class="font-medium text-bakery-dark">Domingos y Feriados:</span> 08:00 a 13:30 hs</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-bakery-gold shrink-0">
+                                <i class="fa-solid fa-phone text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-bakery-dark text-lg">Teléfono / WhatsApp</h3>
+                                <p class="text-bakery-dark/75">+54 9 3541 55-5019</p>
+                                <p class="text-sm text-bakery-crust">Pedidos con retiro en local o envíos en la zona.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mapa Integrado (Villa Carlos Paz) -->
+                <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-white h-[380px] sm:h-[450px] bg-bakery-wheat/30">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13621.842731496574!2d-64.5048506!3d-31.4241439!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x942d6640d6777c71%3A0x75c24ab6cb121401!2sVilla%20Carlos%20Paz%2C%20C%C3%B3rdoba!5e0!3m2!1ses-419!2sar!4v1700000000000!5m2!1ses-419!2sar" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Mapa de ubicación en Villa Carlos Paz">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-bakery-charcoal text-bakery-wheat/80 py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center space-x-3">
+                    <i class="fa-solid fa-wheat-awn text-bakery-gold text-2xl"></i>
+                    <span class="font-serif text-xl font-bold text-white">Miga & Sierra</span>
+                </div>
+                
+                <div class="flex space-x-6 text-lg">
+                    <a href="#" aria-label="Instagram" class="hover:text-bakery-gold transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook" class="hover:text-bakery-gold transition-colors"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://wa.me/5493541555019" target="_blank" aria-label="WhatsApp" class="hover:text-[#25D366] transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+
+                <p class="text-xs text-bakery-wheat/60 text-center md:text-right">
+                    © <span id="year"></span> Miga & Sierra — Villa Carlos Paz, Córdoba. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón Flotante de WhatsApp con tooltip sutil en desktop -->
+    <div class="fixed bottom-6 right-6 z-50 flex items-center gap-3 group">
+        <span class="hidden sm:block opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-bakery-dark text-white text-xs font-medium px-3.5 py-2 rounded-xl shadow-lg pointer-events-none whitespace-nowrap">
+            ¿Tenés dudas? ¡Escribinos!
+        </span>
+        <a href="https://wa.me/5493541555019?text=Hola%20Miga%20%26%20Sierra!%20Quisiera%20hacer%20una%20consulta." 
+           target="_blank" 
+           aria-label="Contactar por WhatsApp"
+           class="whatsapp-float w-16 h-16 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-2xl hover:bg-[#1fb85a] transition-colors">
+            <i class="fa-brands fa-whatsapp text-3xl"></i>
+        </a>
+    </div>
+
+    <!-- JavaScript (Datos, Filtros y Menú Mobile) -->
+    <script>
+        // 1. Base de datos ficticia de productos
+        const productos = [
+            {
+                id: 1,
+                nombre: "Hogaza de Masa Madre",
+                categoria: "panes",
+                etiqueta: "Masa Madre",
+                precio: 4200,
+                descripcion: "Fermentación de 24 hs, harina orgánica de trigo, corteza crujiente y miga alveolada.",
+                imagen: "https://images.unsplash.com/photo-1586444248902-2f64eddc13df?q=80&w=1000&auto=format&fit=crop"
+            },
+            {
+                id: 2,
+                nombre: "Pan de Semillas y Nuez",
+                categoria: "panes",
+                etiqueta: "Integral",
+                precio: 4800,
+                descripcion: "Combinación de lino, girasol, chía y nueces tostadas sobre base de centeno.",
+                imagen: "https://images.unsplash.com/photo-1549931319-a545dcf3bc73?q=80&w=1000&auto=format&fit=crop"
+            },
+            {
+                id: 3,
+                nombre: "Baguette Tradicional",
+                categoria: "panes",
+                etiqueta: "Clásico",
+                precio: 2100,
+                descripcion: "Clásica baguette francesa de corteza fina y dorada, ideal para sándwiches o picadas.",
+                imagen: "https://images.unsplash.com/photo-1598373182133-52452f7691ef?q=80&w=1000&auto=format&fit=crop"
+            },
+            {
+                id: 4,
+                nombre: "Medialunas de Manteca (x6)",
+                categoria: "facturas",
+                etiqueta: "Favorito",
+                precio: 3900,
+                descripcion: "Hojaldradas a mano con manteca de primera calidad y almíbar suave de naranja.",
+                imagen: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=1000&auto=format&fit=crop"
+            },
+            {
+                id: 5,
+                nombre: "Criollitos de Grasa (1/2 kg)",
+                categoria: "facturas",
+                etiqueta: "Cordobés",
+                precio: 4300,
+                descripcion: "El clásico infaltable de Córdoba: bien hojaldrados, tiernos por dentro y crocantes.",
+                imagen: "https://images.unsplash.com/photo-1608198093002-ad4e005484ec?q=80&w=1000&auto=format&fit=crop"
+            },
+            {
+                id: 6,
+                nombre: "Torta de Manzana y Canela",
+                categoria: "pasteleria",
+                etiqueta: "Artesanal",
+                precio: 8500,
+                descripcion: "Masa húmeda con manzanas frescas, crumble crocante y un toque sutil de canela.",
+                imagen: "https://images.unsplash.com/photo-1568571780765-9276ac8b75a2?q=80&w=1000&auto=format&fit=crop"
+            }
+        ];
+
+        // Formatear precio a ARS ($ 4.200)
+        const formatPrice = (price) => {
+            return new Intl.NumberFormat('es-AR', {
+                style: 'currency',
+                currency: 'ARS',
+                maximumFractionDigits: 0
+            }).format(price);
+        };
+
+        // 2. Renderizar productos en el DOM
+        const productsGrid = document.getElementById('products-grid');
+
+        function renderProductos(filtro = 'todos') {
+            productsGrid.innerHTML = '';
+            const filtrados = filtro === 'todos'
+                ? productos
+                : productos.filter(prod => prod.categoria === filtro);
+
+            filtrados.forEach((prod, index) => {
+                const card = document.createElement('article');
+                card.className = 'product-card card-animate bg-bakery-cream rounded-3xl overflow-hidden border border-bakery-wheat/40 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col';
+                card.style.animationDelay = `${index * 60}ms`;
+                
+                const whatsappMsg = encodeURIComponent(`Hola Miga & Sierra! Quiero encargar: ${prod.nombre} (${formatPrice(prod.precio)}).`);
+                
+                card.innerHTML = `
+                    <div class="relative h-64 overflow-hidden bg-bakery-wheat/30">
+                        <img src="${prod.imagen}" alt="${prod.nombre}" 
+                             class="product-img w-full h-full object-cover transition-transform duration-500"
+                             onerror="this.src='https://placehold.co/600x400/E6D5B8/2C221E?text=${encodeURIComponent(prod.nombre)}'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent"></div>
+                        <span class="absolute top-4 left-4 bg-bakery-dark/80 backdrop-blur-sm text-bakery-wheat text-[11px] font-medium uppercase tracking-wider px-3 py-1 rounded-full">
+                            ${prod.etiqueta}
+                        </span>
+                        <span class="absolute top-4 right-4 bg-white/95 backdrop-blur-sm text-bakery-dark font-bold px-3.5 py-1.5 rounded-full text-sm shadow-md">
+                            ${formatPrice(prod.precio)}
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-bakery-dark mb-2">${prod.nombre}</h3>
+                            <p class="text-sm text-bakery-dark/70 leading-relaxed mb-6">${prod.descripcion}</p>
+                        </div>
+                        <a href="https://wa.me/5493541555019?text=${whatsappMsg}" target="_blank" 
+                           class="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-bakery-dark hover:text-white text-bakery-dark border border-bakery-wheat py-2.5 rounded-xl text-sm font-medium transition-colors">
+                            <i class="fa-brands fa-whatsapp text-base text-[#25D366]"></i>
+                            <span>Encargar por WhatsApp</span>
+                        </a>
+                    </div>
+                `;
+                productsGrid.appendChild(card);
+            });
+        }
+
+        // 3. Lógica de filtros de categoría
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Actualizar estilos de botones
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-bakery-dark', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-bakery-cream', 'text-bakery-dark');
+                });
+                btn.classList.remove('bg-bakery-cream', 'text-bakery-dark');
+                btn.classList.add('bg-bakery-dark', 'text-white', 'shadow-sm');
+
+                // Filtrar grilla
+                const category = btn.getAttribute('data-category');
+                renderProductos(category);
+            });
+        });
+
+        // 4. Lógica del Menú Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 5. Inicialización al cargar la página
+        document.getElementById('year').textContent = new Date().getFullYear();
+        renderProductos('todos');
+
+        // 6. Sombra dinámica en Navbar al hacer scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                navbar.classList.add('shadow-md', 'bg-bakery-cream/95');
+                navbar.classList.remove('bg-bakery-cream/90');
+            } else {
+                navbar.classList.remove('shadow-md', 'bg-bakery-cream/95');
+                navbar.classList.add('bg-bakery-cream/90');
+            }
+        });
+
+        // 7. Animaciones de entrada al hacer scroll (IntersectionObserver)
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
