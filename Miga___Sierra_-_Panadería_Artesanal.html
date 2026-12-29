@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es" class="motion-safe:scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -47,38 +47,40 @@
             color: #2C221E;
         }
         
-        /* Efecto sutil de hover en tarjetas de productos */
-        .product-card:hover .product-img {
-            transform: scale(1.06);
-        }
+        /* Movimiento: solo para quien no pidió reducirlo en su sistema */
+        @media (prefers-reduced-motion: no-preference) {
+            /* Efecto sutil de hover en tarjetas de productos */
+            .product-card:hover .product-img {
+                transform: scale(1.06);
+            }
 
-        /* Animación de pulso para el botón flotante de WhatsApp */
-        @keyframes pulse-soft {
-            0%, 100% { transform: scale(1); box-shadow: 0 10px 25px -5px rgba(37, 211, 102, 0.4); }
-            50% { transform: scale(1.05); box-shadow: 0 15px 30px -5px rgba(37, 211, 102, 0.6); }
-        }
-        .whatsapp-float {
-            animation: pulse-soft 2.5s infinite;
-        }
+            /* Botón flotante de WhatsApp: dos pulsos y se detiene */
+            @keyframes pulse-soft {
+                50% { transform: scale(1.05); box-shadow: 0 15px 30px -5px rgba(37, 211, 102, 0.6); }
+            }
+            .whatsapp-float {
+                animation: pulse-soft 2.5s ease-in-out 2s 2;
+            }
 
-        /* Animación de entrada suave al hacer scroll */
-        .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+            /* Entrada suave al hacer scroll. El script añade .js-motion: sin él, el contenido queda visible */
+            .js-motion .reveal {
+                opacity: 0;
+                transform: translateY(24px);
+                transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            .js-motion .reveal.visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
 
-        /* Animación sutil para tarjetas al filtrar catálogo */
-        @keyframes cardFadeIn {
-            from { opacity: 0; transform: translateY(12px) scale(0.98); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .card-animate {
-            animation: cardFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            /* Animación sutil para tarjetas al filtrar catálogo */
+            @keyframes cardFadeIn {
+                from { opacity: 0; transform: translateY(12px) scale(0.98); }
+                to { opacity: 1; transform: translateY(0) scale(1); }
+            }
+            .card-animate {
+                animation: cardFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            }
         }
 
         /* Ocultar scrollbar en filtros móviles manteniendo el deslizamiento */
@@ -275,7 +277,7 @@
             </div>
             <div class="grid md:grid-cols-3 gap-8 reveal">
                 <!-- Promo 1 -->
-                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8 flex flex-col justify-between hover:border-bakery-gold/50 hover:-translate-y-1 transition-all duration-300">
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8 flex flex-col justify-between hover:border-bakery-gold/50 motion-safe:hover:-translate-y-1 transition-all duration-300">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-4">
                             <span class="inline-block px-3 py-1 rounded-full bg-bakery-gold/20 text-bakery-gold text-xs font-semibold uppercase">Ideal para el mate</span>
@@ -321,7 +323,7 @@
                 </div>
 
                 <!-- Promo 3 -->
-                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8 flex flex-col justify-between hover:border-bakery-gold/50 hover:-translate-y-1 transition-all duration-300">
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8 flex flex-col justify-between hover:border-bakery-gold/50 motion-safe:hover:-translate-y-1 transition-all duration-300">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-4">
                             <span class="inline-block px-3 py-1 rounded-full bg-bakery-gold/20 text-bakery-gold text-xs font-semibold uppercase">Domingo en familia</span>
@@ -612,15 +614,20 @@
         });
 
         // 7. Animaciones de entrada al hacer scroll (IntersectionObserver)
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.12 });
+        if ('IntersectionObserver' in window) {
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
 
-        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+            // Se activa al final: si algo falla antes, el contenido sigue visible
+            document.documentElement.classList.add('js-motion');
+        }
     </script>
 </body>
 </html>
